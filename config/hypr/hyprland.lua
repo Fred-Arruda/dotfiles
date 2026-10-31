@@ -96,7 +96,7 @@ hl.animation({ leaf = "layers",        enabled = true, speed = 3.81, bezier = "e
 hl.animation({ leaf = "workspaces",    enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 
 hl.config({
-    dwindle = { preserve_split = true },
+    dwindle = { preserve_split = true, force_split = 2 },
     binds   = { workspace_back_and_forth = true },
     master  = { new_status = "master" },
     misc = {
