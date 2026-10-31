@@ -1,28 +1,10 @@
-# pacman (repos oficiais)
+# pacman (repos oficiais) — o Noctalia (barra, launcher, notificações, lock, wallpaper, polkit, OSDs) já está instalado
 hyprland
-hyprpaper
-hyprlock
-hypridle
-hyprpolkitagent
-hyprsunset
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
-waybar
-wofi
-mako
 alacritty
 nautilus
-grim
-slurp
-cliphist
-wl-clipboard
-brightnessctl
-playerctl
-pavucontrol
-pipewire
-wireplumber
 network-manager-applet
-blueman
 nwg-look
 qt6ct
 qt5ct
@@ -33,3 +15,7 @@ noto-fonts
 noto-fonts-emoji
 fastfetch
 btop
+pavucontrol
+playerctl
+brightnessctl
+wl-clipboard

@@ -1,0 +1,13 @@
+[shell]
+polkit_agent = true
+
+[calendar]
+enabled = true
+
+
+[[calendar.sources]]
+type = "script"
+name = "Meu Calendario"
+# This asks khal to output events for today and tomorrow in a clean string format
+command = "khal list --format '- {start-time} {title}' today tomorrow"
+interval = 60 # Updates every 60 seconds

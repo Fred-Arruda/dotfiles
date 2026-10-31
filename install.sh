@@ -21,7 +21,7 @@ if (( DO_LINK )); then
     ln -s "$src" "$dst" && echo "link: $dst -> $src"
   done
   mkdir -p ~/.local/bin
-  for f in "$DOT"/bin/*; do ln -sf "$f" ~/.local/bin/"$(basename "$f")"; done
+  for f in "$DOT"/bin/*; do [[ -e $f ]] || continue; ln -sf "$f" ~/.local/bin/"$(basename "$f")"; done
   if command -v gsettings >/dev/null; then
     gsettings set org.gnome.desktop.interface gtk-theme 'catppuccin-mocha-mauve-standard+default' || true
     gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark' || true

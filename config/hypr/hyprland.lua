@@ -1,9 +1,9 @@
--- Hyprland (Lua) — Catppuccin Mocha
+-- Hyprland (Lua) + Noctalia shell — Catppuccin Mocha
 -- https://wiki.hypr.land/configuring/
 
 local terminal    = "alacritty"
 local fileManager = "nautilus"
-local menu        = "pkill wofi || wofi --show drun"
+local noctalia    = function(cmd) return hl.dsp.exec_cmd("noctalia msg " .. cmd) end
 
 -- Catppuccin Mocha
 local C = {
@@ -18,14 +18,9 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" 
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function()
-    hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("mako")
-    hl.exec_cmd("hypridle")
+    -- Noctalia cuida de barra, launcher, notificações, wallpaper, lock, polkit e OSDs
+    hl.exec_cmd("noctalia")
     hl.exec_cmd("nm-applet --indicator")
-    hl.exec_cmd("wl-paste --type text --watch cliphist store")
-    hl.exec_cmd("wl-paste --type image --watch cliphist store")
 end)
 
 ---------------
@@ -129,12 +124,15 @@ hl.bind(M .. "T",                    hl.dsp.exec_cmd(terminal))
 hl.bind(M .. "B",                    hl.dsp.exec_cmd("zen-browser"))
 hl.bind(M .. "E",                    hl.dsp.exec_cmd(fileManager))
 hl.bind(M .. "SHIFT + E",            hl.dsp.exec_cmd("zeditor"))
-hl.bind(M .. "SPACE",                hl.dsp.exec_cmd(menu))
-hl.bind(M .. "S",                    hl.dsp.exec_cmd("pavucontrol"))
-hl.bind(M .. "SHIFT + RETURN",       hl.dsp.exec_cmd("wofi-wallpaper"))
-hl.bind(M .. "ALT + L",              hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
-hl.bind(M .. "SHIFT + Q",            hl.dsp.exec_cmd("wofi-session"))
-hl.bind(M .. "CTRL + V",             hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
+
+-- Noctalia
+hl.bind(M .. "SPACE",                noctalia("panel-toggle launcher"))
+hl.bind(M .. "S",                    noctalia("panel-toggle control-center"))
+hl.bind(M .. "SHIFT + S",            noctalia("settings-toggle"))
+hl.bind(M .. "SHIFT + RETURN",       noctalia("panel-toggle wallpaper"))
+hl.bind(M .. "ALT + L",              noctalia("session lock"))
+hl.bind(M .. "SHIFT + Q",            noctalia("panel-toggle session"))
+hl.bind(M .. "SHIFT + ESCAPE",       hl.dsp.exec_cmd("alacritty -e less ~/.config/hypr/hyprland.lua"))
 
 -- Janelas
 hl.bind(M .. "Q",                    hl.dsp.window.close())
@@ -178,26 +176,25 @@ hl.bind(M .. "mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(M .. "mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Screenshots
-hl.bind("CTRL + SHIFT + 1", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | tee ~/Imagens/screenshot_$(date +%F_%H-%M-%S).png | wl-copy"))
-hl.bind("CTRL + SHIFT + 2", hl.dsp.exec_cmd("grim - | tee ~/Imagens/screenshot_$(date +%F_%H-%M-%S).png | wl-copy"))
-hl.bind("CTRL + SHIFT + 3", hl.dsp.exec_cmd("grim -g \"$(hyprctl activewindow -j | jq -r '\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"')\" - | tee ~/Imagens/screenshot_$(date +%F_%H-%M-%S).png | wl-copy"))
+hl.bind("CTRL + SHIFT + 1", noctalia("screenshot-region"))
+hl.bind("CTRL + SHIFT + 2", noctalia("screenshot-fullscreen"))
+hl.bind("CTRL + SHIFT + 3", noctalia("screenshot-window"))
 
 -- Sair / energia
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(M .. "SHIFT + P",      hl.dsp.dpms({ action = "off" }))
-hl.bind(M .. "SHIFT + ESCAPE", hl.dsp.exec_cmd("alacritty -e less ~/.config/hypr/hyprland.lua"))
 
--- Media / brilho
-hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl stop"),       { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+-- Media / brilho (via Noctalia, com OSD)
+hl.bind("XF86AudioRaiseVolume",  noctalia("volume-up"),        { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume",  noctalia("volume-down"),      { locked = true, repeating = true })
+hl.bind("XF86AudioMute",         noctalia("volume-mute"),      { locked = true })
+hl.bind("XF86AudioMicMute",      noctalia("mic-mute"),         { locked = true })
+hl.bind("XF86MonBrightnessUp",   noctalia("brightness-up"),    { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", noctalia("brightness-down"),  { locked = true, repeating = true })
+hl.bind("XF86AudioNext",  noctalia("media next"),     { locked = true })
+hl.bind("XF86AudioPause", noctalia("media stop"),     { locked = true })
+hl.bind("XF86AudioPlay",  noctalia("media play"),     { locked = true })
+hl.bind("XF86AudioPrev",  noctalia("media previous"), { locked = true })
 
 -------------------
 ---- WINDOWS ------
@@ -219,3 +216,6 @@ hl.window_rule({
     match = { class = "^(org.pulseaudio.pavucontrol)$" },
     float = true,
 })
+
+-- Cores geradas pelo Noctalia (template ~/.config/hypr/noctalia.lua; ignorado no git)
+pcall(function() require("noctalia").apply_theme() end)
