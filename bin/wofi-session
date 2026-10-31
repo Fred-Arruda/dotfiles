@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Menu de sessão (Mod+Shift+Q)
+choice=$(printf '󰌾 Bloquear\n󰍃 Sair\n󰜉 Reiniciar\n󰐥 Desligar\n󰤄 Suspender' | wofi --dmenu --prompt "Sessão" --width 300 --height 260)
+case "$choice" in
+  *Bloquear*)  pidof hyprlock || hyprlock ;;
+  *Sair*)      hyprctl dispatch 'hl.dsp.exit()' ;;
+  *Reiniciar*) systemctl reboot ;;
+  *Desligar*)  systemctl poweroff ;;
+  *Suspender*) systemctl suspend ;;
+esac

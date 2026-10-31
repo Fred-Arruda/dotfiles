@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Seletor de wallpaper (Mod+Shift+Return): lista imagens em ~/dotfiles/wallpapers
+dir="$HOME/dotfiles/wallpapers"
+pick=$(ls "$dir" | wofi --dmenu --prompt "Wallpaper") || exit 0
+[ -n "$pick" ] || exit 0
+sed -i "s|^\(\s*path = \).*|\1$dir/$pick|" ~/.config/hypr/hyprpaper.conf
+pkill hyprpaper; setsid hyprpaper >/dev/null 2>&1 &
