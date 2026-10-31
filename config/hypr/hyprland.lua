@@ -52,7 +52,7 @@ hl.config({
         },
         resize_on_border = true,
         allow_tearing = false,
-        layout = "scrolling",
+        layout = "dwindle",
     },
 
     decoration = {
@@ -120,10 +120,9 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
--- Espelha ~/.config/niri/cfg/keybinds.kdl (layout "scrolling" ≈ colunas do niri)
+-- Espelha ~/.config/niri/cfg/keybinds.kdl, adaptado ao layout dwindle (padrão)
 local mainMod = "SUPER"
 local M = mainMod .. " + "
-local lay = function(msg) return hl.dsp.layout(msg) end
 
 -- Aplicativos
 hl.bind(M .. "T",                    hl.dsp.exec_cmd(terminal))
@@ -141,18 +140,16 @@ hl.bind(M .. "CTRL + V",             hl.dsp.exec_cmd("cliphist list | wofi --dme
 hl.bind(M .. "Q",                    hl.dsp.window.close())
 hl.bind(M .. "V",                    hl.dsp.window.float({ action = "toggle" }))
 hl.bind(M .. "SHIFT + F",            hl.dsp.window.fullscreen())
-hl.bind(M .. "M",                    hl.dsp.window.fullscreen({ mode = "maximized" }))
-hl.bind(M .. "F",                    lay("fit active"))
-hl.bind(M .. "CTRL + F",             lay("fit visible"))
+hl.bind(M .. "F",                    hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind(M .. "W",                    hl.dsp.group.toggle())
-hl.bind(M .. "C",                    lay("center"))
-hl.bind(M .. "R",                    lay("colresize +conf"))
-hl.bind(M .. "SHIFT + R",            lay("colresize -conf"))
-hl.bind(M .. "MINUS",                lay("colresize -0.1"))
-hl.bind(M .. "EQUAL",                lay("colresize +0.1"))
-hl.bind(M .. "COMMA",                lay("consume"))
-hl.bind(M .. "PERIOD",               lay("expel"))
-hl.bind(M .. "BRACKETLEFT",          lay("promote"))
+hl.bind(M .. "C",                    hl.dsp.window.center())
+hl.bind(M .. "R",                    hl.dsp.layout("togglesplit"))
+hl.bind(M .. "SHIFT + R",            hl.dsp.layout("swapsplit"))
+hl.bind(M .. "P",                    hl.dsp.window.pseudo())
+hl.bind(M .. "MINUS",                hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true })
+hl.bind(M .. "EQUAL",                hl.dsp.window.resize({ x = 50,  y = 0, relative = true }), { repeating = true })
+hl.bind(M .. "SHIFT + MINUS",        hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
+hl.bind(M .. "SHIFT + EQUAL",        hl.dsp.window.resize({ x = 0, y = 50,  relative = true }), { repeating = true })
 
 -- Foco
 local dirs = { { "LEFT", "left" }, { "H", "left" }, { "RIGHT", "right" }, { "L", "right" },
@@ -161,9 +158,6 @@ for _, d in ipairs(dirs) do
     hl.bind(M .. d[1],                 hl.dsp.focus({ direction = d[2] }))
     hl.bind(M .. "CTRL + " .. d[1],    hl.dsp.window.move({ direction = d[2] }))
 end
-hl.bind(M .. "HOME",        lay("focus first"))
-hl.bind(M .. "END",         lay("focus last"))
-
 -- Monitores
 for _, d in ipairs({ { "LEFT", "l" }, { "RIGHT", "r" }, { "UP", "u" }, { "DOWN", "d" } }) do
     hl.bind(M .. "SHIFT + " .. d[1],           hl.dsp.focus({ monitor = d[2] }))
