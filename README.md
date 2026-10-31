@@ -5,11 +5,20 @@ As keybinds espelham as do niri (`~/.config/niri/cfg/keybinds.kdl`), adaptadas a
 
 ## Instalação
 
+Funciona em **Arch** (e derivados, como CachyOS) e em **Fedora**. O `install.sh` detecta a distro por `/etc/os-release`.
+
 ```sh
 ./install.sh              # pacotes + symlinks
-./install.sh --packages   # só pacotes (pacman: packages.txt, yay: aur.txt) — precisa de terminal para o sudo
+./install.sh --packages   # só pacotes (precisa de terminal para o sudo)
 ./install.sh --link       # só symlinks
+DRY_RUN=1 ./install.sh --packages   # só mostra os comandos
 ```
+
+| | Arch | Fedora |
+|---|---|---|
+| Pacotes | `packages/arch.txt` (pacman) + `packages/aur.txt` (yay) | `packages/fedora.txt` (dnf) |
+| Hyprland | repositório oficial | COPR `lionheartp/Hyprland` (`packages/fedora-copr.txt`), pois a config Lua exige Hyprland ≥ 0.55 |
+| Fonte Nerd, tema GTK e cursor | `ttf-jetbrains-mono-nerd` + AUR | baixados dos releases do GitHub para `~/.local/share` |
 
 O `--link` cria symlinks de `config/*` em `~/.config` (o que existia vira `<nome>.bak.<timestamp>`), de `bin/*` em `~/.local/bin`, e aplica tema/ícones/cursor via `gsettings`.
 Depois de instalar, saia da sessão e entre de novo (o autostart só roda no início do Hyprland).

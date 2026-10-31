@@ -1,0 +1,2 @@
+# COPRs habilitados antes de instalar (Hyprland com config Lua não está nos repositórios oficiais do Fedora)
+lionheartp/Hyprland

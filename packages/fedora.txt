@@ -1,0 +1,41 @@
+# dnf (Fedora) — equivalentes de packages/arch.txt
+# hyprland e componentes hypr* vêm do COPR (ver packages/fedora-copr.txt)
+hyprland
+hyprpaper
+hyprlock
+hypridle
+hyprpolkitagent
+hyprsunset
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+waybar
+wofi
+mako
+alacritty
+nautilus
+grim
+slurp
+cliphist
+wl-clipboard
+brightnessctl
+playerctl
+pavucontrol
+pipewire
+wireplumber
+NetworkManager-applet
+blueman
+nwg-look
+qt6ct
+qt5ct
+papirus-icon-theme
+jetbrains-mono-fonts
+fontawesome-fonts-all
+google-noto-sans-fonts
+google-noto-color-emoji-fonts
+fastfetch
+btop
+# usados pelo install.sh para baixar fontes/temas
+curl
+unzip
+tar
+xz
