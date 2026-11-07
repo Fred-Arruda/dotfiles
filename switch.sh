@@ -2,6 +2,7 @@
 # Alterna entre as duas versões do dotfile:
 #   ./switch.sh noctalia   -> branch master    (Hyprland + shell Noctalia)
 #   ./switch.sh no-shell   -> branch no-shell  (Hyprland puro: waybar, wofi, mako, hyprlock, hypridle, hyprpaper)
+#   ./switch.sh caelestia  -> branch caelestia (Hyprland + shell Caelestia; a branch precisa existir)
 # Instala os pacotes da versão escolhida, refaz os symlinks e recarrega o Hyprland.
 set -euo pipefail
 cd "$(cd "$(dirname "$0")" && pwd)"
@@ -9,7 +10,8 @@ cd "$(cd "$(dirname "$0")" && pwd)"
 case "${1:-}" in
   noctalia) branch=master ;;
   no-shell) branch=no-shell ;;
-  *) echo "Uso: $0 {noctalia|no-shell}" >&2; exit 1 ;;
+  caelestia) branch=caelestia ;;
+  *) echo "Uso: $0 {noctalia|no-shell|caelestia}" >&2; exit 1 ;;
 esac
 
 if [[ -n "$(git status --porcelain)" ]]; then
@@ -21,15 +23,16 @@ for l in ~/.config/* ~/.local/bin/*; do
   [[ -L $l && "$(readlink "$l")" == "$PWD"/* ]] && rm "$l"
 done
 
+git rev-parse --verify -q "$branch" >/dev/null || { echo "A branch '$branch' não existe." >&2; exit 1; }
 git checkout "$branch"
 ./install.sh   # pacotes (pede sudo) + symlinks
 
 # para a shell/barra antiga e inicia a nova
-for c in noctalia waybar mako hypridle hyprpaper; do pkill -x "$c" 2>/dev/null || true; done
-if [[ $branch == master ]]; then
-  setsid noctalia >/dev/null 2>&1 &
-else
-  for c in hyprpaper waybar mako hypridle; do setsid "$c" >/dev/null 2>&1 & done
-fi
+for c in noctalia caelestia quickshell qs waybar mako hypridle hyprpaper; do pkill -x "$c" 2>/dev/null || true; done
+case "$branch" in
+  master)    setsid noctalia >/dev/null 2>&1 & ;;
+  caelestia) setsid caelestia shell -d >/dev/null 2>&1 & ;;
+  *)         for c in hyprpaper waybar mako hypridle; do setsid "$c" >/dev/null 2>&1 & done ;;
+esac
 hyprctl reload
 echo "Dotfile '$1' ativo (branch $branch)."
