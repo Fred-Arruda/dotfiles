@@ -5,6 +5,12 @@ xdg-desktop-portal-wlr
 xdg-desktop-portal-gtk
 kitty
 neovim
+# dependências do LazyVim
+git
+gcc
+make
+ripgrep
+fd-find
 Thunar
 firefox
 network-manager-applet

@@ -28,6 +28,7 @@ Depois de instalar, saia da sessão e entre de novo (o `environment` e o autosta
 | `config/sway/config.d/` | Sobrescreve trechos de `/usr/share/sway/config.d` do Fedora: desliga a swaybar, os atalhos de volume/brilho/mídia e o agente polkit (tudo vem do Noctalia); swayidle bloqueia com o Noctalia |
 | `config/noctalia/config.toml` | Config do Noctalia (polkit, calendário via khal) |
 | `config/kitty/` | Terminal (tema Catppuccin Mocha) |
+| `config/nvim/` | Neovim com [LazyVim](https://www.lazyvim.org) (starter; plugins em `lua/plugins/`, `lazy-lock.json` fixa as versões) |
 | `config/gtk-3.0`, `gtk-4.0` | Tema `catppuccin-mocha-mauve-standard+default`, ícones Papirus-Dark, cursor Catppuccin Mocha |
 | `config/qt6ct/` | Paleta Mocha para apps Qt |
 | `packages/fedora.txt` | Pacotes do dnf |
