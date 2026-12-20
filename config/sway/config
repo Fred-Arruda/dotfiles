@@ -1,0 +1,202 @@
+# Sway + Noctalia shell — Catppuccin Mocha
+# Tradução de ~/dotfiles/config/hypr/hyprland.lua para o Sway.
+# Referência: man 5 sway
+
+### Variáveis
+set $mod Mod4
+set $term kitty
+set $browser sh -c 'command -v zen-browser >/dev/null && exec zen-browser || exec firefox'
+set $files thunar
+set $editor kitty -e nvim
+set $noctalia noctalia msg
+
+# Catppuccin Mocha
+set $base     #1e1e2e
+set $mantle   #181825
+set $crust    #11111b
+set $text     #cdd6f4
+set $surface0 #313244
+set $overlay0 #6c7086
+set $mauve    #cba6f7
+set $blue     #89b4fa
+set $lavender #b4befe
+set $red      #f38ba8
+
+### Saída
+output * bg $base solid_color
+# o wallpaper fica por conta do Noctalia
+
+### Entrada
+input type:keyboard {
+    xkb_layout "br,us"
+    xkb_variant "thinkpad,"
+    xkb_options "grp:alt_shift_toggle"
+    xkb_numlock enabled
+}
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0
+}
+input type:touchpad {
+    natural_scroll enabled
+    tap enabled
+    dwt enabled
+    accel_profile flat
+}
+focus_follows_mouse yes
+
+### Aparência
+font pango:JetBrainsMono Nerd Font 10
+default_border pixel 2
+default_floating_border pixel 2
+titlebar_border_thickness 0
+hide_edge_borders none
+# Hyprland: gaps_in 5 / gaps_out 12 (no Sway a borda soma inner + outer)
+gaps inner 5
+gaps outer 7
+
+# classe                 borda     fundo     texto  indicador  borda_filho
+client.focused           $mauve    $base     $text  $blue      $mauve
+client.focused_inactive  $surface0 $base     $text  $surface0  $surface0
+client.unfocused         $surface0 $mantle   $overlay0 $surface0 $surface0
+client.urgent            $red      $base     $text  $red       $red
+client.background        $base
+
+seat * xcursor_theme catppuccin-mocha-dark-cursors 24
+
+# GTK / ícones / cursor (como o install.sh faz)
+exec_always {
+    gsettings set org.gnome.desktop.interface gtk-theme 'catppuccin-mocha-mauve-standard+default'
+    gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+    gsettings set org.gnome.desktop.interface cursor-theme 'catppuccin-mocha-dark-cursors'
+    gsettings set org.gnome.desktop.interface cursor-size 24
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+}
+
+### Comportamento
+workspace_auto_back_and_forth yes
+default_orientation auto
+floating_modifier $mod normal
+
+### Regras de janela
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable
+for_window [app_id="nm-connection-editor"] floating enable
+for_window [app_id="thunar" title="^(Progresso|File Operation Progress|Operações de arquivo).*"] floating enable
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="dialog"] floating enable
+
+### Autostart
+exec noctalia
+exec nm-applet --indicator
+
+### Atalhos — mesmos do Hyprland
+# Aplicativos
+bindsym $mod+t exec $term
+bindsym $mod+b exec $browser
+bindsym $mod+e exec $files
+bindsym $mod+Shift+e exec $editor
+
+# Noctalia
+bindsym $mod+space exec $noctalia panel-toggle launcher
+bindsym $mod+s exec $noctalia panel-toggle control-center
+bindsym $mod+Shift+s exec $noctalia settings-toggle
+bindsym $mod+Shift+Return exec $noctalia panel-toggle wallpaper
+bindsym $mod+Alt+l exec $noctalia session lock
+bindsym $mod+Shift+q exec $noctalia panel-toggle session
+bindsym $mod+Shift+Escape exec $term -e less ~/.config/sway/config
+
+# Janelas
+bindsym $mod+q kill
+bindsym $mod+v floating toggle
+# o Sway não tem "maximizar": Mod+F e Mod+Shift+F fazem tela cheia
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+f fullscreen toggle
+# grupo (abas) do Hyprland -> layout em abas do Sway
+bindsym $mod+w layout toggle tabbed split
+bindsym $mod+c move position center
+# togglesplit -> alterna a orientação do container
+bindsym $mod+r layout toggle split
+bindsym $mod+minus resize shrink width 50px
+bindsym $mod+equal resize grow width 50px
+bindsym $mod+Shift+minus resize shrink height 50px
+bindsym $mod+Shift+equal resize grow height 50px
+bindsym $mod+Shift+c reload
+
+# Foco e movimento (setas e hjkl)
+bindsym $mod+Left  focus left
+bindsym $mod+Down  focus down
+bindsym $mod+Up    focus up
+bindsym $mod+Right focus right
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Ctrl+Left  move left
+bindsym $mod+Ctrl+Down  move down
+bindsym $mod+Ctrl+Up    move up
+bindsym $mod+Ctrl+Right move right
+bindsym $mod+Ctrl+h move left
+bindsym $mod+Ctrl+j move down
+bindsym $mod+Ctrl+k move up
+bindsym $mod+Ctrl+l move right
+
+# Monitores
+bindsym $mod+Shift+Left  focus output left
+bindsym $mod+Shift+Right focus output right
+bindsym $mod+Shift+Up    focus output up
+bindsym $mod+Shift+Down  focus output down
+bindsym $mod+Shift+Ctrl+Left  move container to output left;  focus output left
+bindsym $mod+Shift+Ctrl+Right move container to output right; focus output right
+bindsym $mod+Shift+Ctrl+Up    move container to output up;    focus output up
+bindsym $mod+Shift+Ctrl+Down  move container to output down;  focus output down
+
+# Workspaces
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+Ctrl+1 move container to workspace number 1
+bindsym $mod+Ctrl+2 move container to workspace number 2
+bindsym $mod+Ctrl+3 move container to workspace number 3
+bindsym $mod+Ctrl+4 move container to workspace number 4
+bindsym $mod+Ctrl+5 move container to workspace number 5
+bindsym $mod+Ctrl+6 move container to workspace number 6
+bindsym $mod+Ctrl+7 move container to workspace number 7
+bindsym $mod+Ctrl+8 move container to workspace number 8
+bindsym $mod+Ctrl+9 move container to workspace number 9
+bindsym $mod+Tab workspace back_and_forth
+bindsym --whole-window $mod+button5 workspace next_on_output
+bindsym --whole-window $mod+button4 workspace prev_on_output
+bindsym --whole-window $mod+Ctrl+button5 move container to workspace next_on_output
+bindsym --whole-window $mod+Ctrl+button4 move container to workspace prev_on_output
+
+# Capturas de tela (Noctalia)
+bindsym Ctrl+Shift+1 exec $noctalia screenshot-region
+bindsym Ctrl+Shift+2 exec $noctalia screenshot-fullscreen
+bindsym Ctrl+Shift+3 exec $noctalia screenshot-window
+
+# Sessão
+bindsym Ctrl+Alt+Delete exit
+bindsym $mod+Shift+p output * power off
+# qualquer tecla não religa sozinho no Sway: use Mod+Shift+O
+bindsym $mod+Shift+o output * power on
+
+# Mídia / brilho (via Noctalia, com OSD; funcionam com a tela bloqueada)
+bindsym --locked XF86AudioRaiseVolume  exec $noctalia volume-up
+bindsym --locked XF86AudioLowerVolume  exec $noctalia volume-down
+bindsym --locked XF86AudioMute         exec $noctalia volume-mute
+bindsym --locked XF86AudioMicMute      exec $noctalia mic-mute
+bindsym --locked XF86MonBrightnessUp   exec $noctalia brightness-up
+bindsym --locked XF86MonBrightnessDown exec $noctalia brightness-down
+bindsym --locked XF86AudioNext  exec $noctalia media next
+bindsym --locked XF86AudioPause exec $noctalia media stop
+bindsym --locked XF86AudioPlay  exec $noctalia media play
+bindsym --locked XF86AudioPrev  exec $noctalia media previous
+
+# Configs do Fedora (systemd, portais etc.). A barra padrão está desativada em config.d/90-bar.conf
+include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'

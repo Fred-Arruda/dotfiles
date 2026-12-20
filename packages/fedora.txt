@@ -1,0 +1,32 @@
+# dnf (Fedora) — o Sway já vem com o Fedora Sway; o Noctalia precisa estar instalado (não está aqui)
+sway
+swayidle
+xdg-desktop-portal-wlr
+xdg-desktop-portal-gtk
+kitty
+neovim
+Thunar
+firefox
+network-manager-applet
+blueman
+pavucontrol
+playerctl
+brightnessctl
+wl-clipboard
+grim
+slurp
+qt6ct
+qt5ct
+papirus-icon-theme
+jetbrains-mono-fonts
+fontawesome-fonts-all
+google-noto-sans-fonts
+google-noto-color-emoji-fonts
+khal
+fastfetch
+btop
+# usados pelo install.sh para baixar fontes/temas
+curl
+unzip
+tar
+xz

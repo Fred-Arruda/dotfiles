@@ -1,0 +1,1 @@
+# COPRs habilitados antes de instalar (nenhum por enquanto; ex.: swayfx/swayfx)
