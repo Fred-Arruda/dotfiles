@@ -11,6 +11,13 @@ gcc
 make
 ripgrep
 fd-find
+lazygit
+# LSPs/formatadores (o Mason instala jdtls, vtsls e prettier; rust-analyzer vem do Fedora)
+nodejs
+java-25-openjdk-devel
+rust
+cargo
+rust-analyzer
 Thunar
 firefox
 network-manager-applet
